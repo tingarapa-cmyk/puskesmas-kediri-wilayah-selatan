@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan | Puskesmas Kota Kediri Wilayah Selatan</title>
+  <style>
+    :root {
+      --primary: #007b83;
+      --accent: #2ab7ca;
+      --background: rgba(255,255,255,0.95);
+      --text: #002b36;
+      --muted: #555;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: var(--background);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 600;
+      transition: color .3s, transform .2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--background);
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    h1.main-title {
+      text-align: center;
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .title-line {
+      width: 90px;
+      height: 4px;
+      background: var(--accent);
+      margin: 0.5rem auto 2rem;
+      border-radius: 3px;
+    }
+
+    /* Grid klaster */
+    .layanan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .layanan-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .layanan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .layanan-card h3 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .layanan-card button {
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .layanan-card button:hover {
+      background: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* Daftar layanan */
+    .list-layanan {
+      display: none;
+      text-align: left;
+      margin-top: 1rem;
+      color: var(--muted);
+      border-top: 1px dashed #ccc;
+      padding-top: 0.8rem;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .list-layanan ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .list-layanan li {
+      background: rgba(42,183,202,0.08);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+
+    .list-layanan li::before {
+      content: "✔";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .list-layanan li:hover {
+      background: rgba(42,183,202,0.18);
+      transform: translateX(4px);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 0.5rem; }
+      .layanan-card h3 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logokowilsel.png" alt="Logo Kota Kediri">
+      <div>
+        <strong>Puskesmas Kota Kediri Wilayah Selatan</strong><br>
+        <span style="font-size:.9rem;color:var(--muted)">Tanggap, Tersenyum, Menyapa</span>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="layanan.html" style="color:var(--primary);">Layanan</a>
+      <a href="index.html#hubungi">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="main-title">Layanan Kami</h1>
+    <div class="title-line"></div>
+
+    <div class="layanan-grid">
+      <div class="layanan-card">
+        <h3>Klaster 1 (Manajemen)</h3>
+        <button onclick="toggleList('klaster1')">Lihat Layanan</button>
+        <div id="klaster1" class="list-layanan">
+          <ul>
+            <li>1 Kegiatan Manajemen Inti Puskesmas</li>
+            <li>2 Kegiatan Manajemen Arsip</li>
+            <li>3 Kegiatan Manajemen Sumber Daya Manusia</li>
+            <li>4 Kegiatan Manajemen Sarana, Prasarana, Dan Perbekalan Kesehatan</li>
+            <li>5 Kegiatan Manajemen Mutu Pelayanan</li>
+            <li>6 Kegiatan Manajemen Keuangan Dan Aset Atau Barang Milik Daerah</li>
+            <li>7 Kegiatan Manajemen Sistem Informasi Digital</li>
+            <li>8 Kegiatan Manajemen Jejaring</li>
+            <li>9 Kegiatan Manajemen Pemberdayaan Masyarakat</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="layanan-card">
+        <h3>Klaster 2 (Kesehatan Ibu Dan Anak)</h3>
+        <button onclick="toggleList('klaster2')">Lihat Layanan</button>
+        <div id="klaster2" class="list-layanan">
+          <ul>
+            <li>Pelayanan Kesehatan bagi Ibu Hamil dan Nifas</li>
+            <li>Pelayanan Kesehatan bagi Bayi, Anak Balita dan Anak Pra Sekolah</li>
+            <li>Pelayanan Kesehatan bagi Anak Usia Sekolah Dan Remaja</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="layanan-card">
+        <h3>Klaster 3 (Usia Dewasa Dan Lansia)</h3>
+        <button onclick="toggleList('klaster3')">Lihat Layanan</button>
+        <div id="klaster3" class="list-layanan">
+          <ul>
+            <li>Pelayanan Kesehatan Bagi Usia Dewasa</li>
+            <li>Pelayanan Kesehatan Wanita Usia Subur (KB dan Calon Pengantin)</li>
+            <li>Pelayanan Kesehatan Bagi lanjut Usia</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="layanan-card">
+        <h3>Klaster 4 (Penanggulangan Penyakit Menular)</h3>
+        <button onclick="toggleList('klaster4')">Lihat Layanan</button>
+        <div id="klaster4" class="list-layanan">
+          <ul>
+            <li>Kegiatan Pencegahan, Kewaspadaan Dini Dan Respon Penyakit Menular</li>
+            <li>Kegiatan Pengawasan Kualitas Lingkungan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="layanan-card">
+        <h3>Lintas Klaster</h3>
+        <button onclick="toggleList('lintas')">Lihat Layanan</button>
+        <div id="lintas" class="list-layanan">
+          <ul>
+            <li>Pelayanan Kesehatan Gigi Dan Mulut</li>
+            <li>Pelayanan Gawat Darurat</li>
+            <li>Pelayanan Kefarmasian</li>
+            <li>Pelayanan Laboratorium Kesehatan Masyarakat</li>
+            <li>Penanggulangan Krisis Kesehatan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Puskesmas Kota Kediri Wilayah Selatan. Semua hak dilindungi.
+  </footer>
+
+  <script>
+    function toggleList(id) {
+      const list = document.getElementById(id);
+      const allLists = document.querySelectorAll('.list-layanan');
+      allLists.forEach(l => { if (l !== list) l.style.display = 'none'; });
+      list.style.display = list.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
+

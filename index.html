@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puskesmas Kota Kediri Wilayah Selatan</title>
+  <style>
+    :root {
+      --primary: #007b83;
+      --accent: #2ab7ca;
+      --background: rgba(255,255,255,0.9);
+      --text: #002b36;
+      --muted: #666;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: #f8f9fa;
+    }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: var(--background);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    nav a {
+      color: var(--text); text-decoration: none; margin: 0 1rem;
+      font-weight: 600; transition: color .3s, transform .2s;
+    }
+    nav a:hover { color: var(--primary); transform: scale(1.05); }
+    nav a:active { color: var(--accent); }
+
+    .hero {
+      position: relative;
+      background: url('https://live.staticflickr.com/65535/54314387035_17cd78143f.jpg') center/cover no-repeat;
+      height: 70vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: white;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:0;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(2px);
+    }
+    .hero-content { position:relative; z-index:1; max-width:700px; padding:2rem; }
+    .hero h1 { font-size:2.5rem; margin-bottom:1rem; color:#fff; }
+    .hero p { font-size:1.2rem; color:#f1f1f1; margin-bottom:1.5rem; }
+    .hero-buttons a {
+      display:inline-block; padding:0.8rem 1.6rem; margin:0.3rem;
+      background:transparent; border:2px solid #fff; color:white;
+      border-radius:8px; text-decoration:none; font-weight:bold;
+      transition:all .3s ease;
+    }
+    .hero-buttons a:hover {
+      background:var(--accent); border-color:var(--accent); transform:scale(1.05);
+    }
+
+    main {
+      max-width:1000px; margin:2rem auto; padding:2rem;
+      background:var(--background); border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .main-title { text-align:center; color:var(--primary); margin-top:0; }
+    .title-line {
+      width:80px; height:4px; background:var(--accent);
+      margin:0.5rem auto 2rem; border-radius:2px;
+    }
+
+    section h3 { color:var(--primary); margin-top:2rem; }
+
+    .sambutan-container {
+      display:flex; align-items:flex-start; gap:2rem;
+      margin-top:1.5rem; flex-wrap:wrap;
+    }
+    .pimpinan-foto { flex:0 0 280px; text-align:center; }
+    .pimpinan-foto img {
+      width:260px; border-radius:12px;
+      border:3px solid var(--accent); box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    }
+    .nama-pimpinan { margin-top:0.8rem; font-size:0.95rem; color:var(--muted); }
+    .nama-pimpinan strong { display:block; color:var(--primary); font-weight:600; }
+    .sambutan-teks { flex:1 1 400px; line-height:1.6; color:var(--text); }
+
+    #hubungi { margin-top:3rem; }
+    .hubungi-container {
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:2rem; flex-wrap:nowrap; margin-top:1.5rem;
+    }
+    .hubungi-container form {
+      flex:1 1 55%; display:flex; flex-direction:column; gap:0.8rem;
+    }
+    .hubungi-container .animasi {
+      flex:1 1 40%; text-align:center; display:flex;
+      align-items:center; justify-content:center;
+    }
+    .hubungi-container .animasi img {
+      width:100%; max-width:360px; animation:float 3s ease-in-out infinite; border-radius:10px;
+    }
+
+    input, textarea {
+      padding:0.6rem; border-radius:8px; border:1px solid #ccc; font:inherit;
+    }
+    button {
+      background:var(--primary); color:white; border:none; padding:0.7rem;
+      border-radius:8px; cursor:pointer; font-weight:bold; transition:background 0.3s;
+    }
+    button:hover { background:var(--accent); }
+
+    .info-section {
+      margin-top:3rem; padding:2rem 2.5rem;
+      background:linear-gradient(135deg, #00a89d, #2ab7ca);
+      border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      color:white;
+      display:flex; justify-content:space-between; align-items:flex-start;
+      flex-wrap:wrap; gap:2rem;
+    }
+    .info-left { flex:1 1 50%; font-weight:300; font-size:0.95rem; }
+    .info-left h2 { margin:0 0 .5rem; font-weight:600; }
+    .info-left a { color:#fff; text-decoration:underline; font-weight:500; }
+    .info-left p { margin:0.3rem 0; }
+
+    .info-right { flex:1 1 40%; text-align:left; }
+    .info-right .info-box {
+      background:rgba(255,255,255,0.15);
+      border-radius:10px; padding:1rem 1.5rem;
+      box-shadow:0 3px 10px rgba(0,0,0,0.05);
+    }
+    .info-right h4 { margin:0.5rem 0; color:#fff; }
+    .info-right p { margin:0.3rem 0; font-weight:300; }
+
+    @keyframes float {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-10px); }
+    }
+
+    footer { text-align:center; padding:1rem; font-size:0.9rem; color:var(--muted); }
+
+    @media (max-width:768px) {
+      header { flex-direction:column; gap:0.5rem; }
+      .hero { height:50vh; }
+      .sambutan-container, .hubungi-container, .info-section {
+        flex-direction:column; text-align:center;
+      }
+      .info-left, .info-right { flex:1 1 100%; text-align:center; }
+    }
+
+    .logo-watermark {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 130px;
+  z-index: 999;
+  opacity: 0.9;
+  pointer-events: none;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.3); /* box transparan */
+  box-shadow: 0 0 20px rgba(0, 123, 131, 0.2);
+  backdrop-filter: blur(8px); /* efek kaca buram */
+  animation: shimmerGlow 4s ease-in-out infinite;
+  transition: all 0.4s ease;
+  filter: 
+    contrast(150%) 
+    saturate(150%) 
+    brightness(1.1)
+    drop-shadow(0 0 10px rgba(0, 180, 160, 0.4));
+}
+
+/* Efek berkilau halus */
+@keyframes shimmerGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 180, 160, 0.2);
+    filter: contrast(150%) saturate(150%) brightness(1.1);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(0, 255, 220, 0.6);
+    filter: contrast(170%) saturate(180%) brightness(1.3);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logokowilsel.png" alt="Logo Kota Kediri">
+      <div>
+        <strong>Puskesmas Kota Kediri Wilayah Selatan</strong><br>
+        <span style="font-size:.9rem;color:var(--muted)">Tanggap, Tersenyum, Menyapa</span>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="layanan.html">Layanan</a>
+      <a href="#hubungi">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="beranda">
+    <div class="hero-content">
+      <h1>Selamat Datang di Website Resmi Puskesmas Kota Kediri Wilayah Selatan</h1>
+      <p>Kami Berkomitmen Memberikan Pelayanan Kesehatan Yang Tanggap, Tersenyum, Menyapa, dan Profesional untuk masyarakat Kota Kediri.</p>
+      <div class="hero-buttons">
+        <a href="#">Daftar Online</a>
+        <a href="#hubungi">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <h1 class="main-title">PUSKESMAS KOTA KEDIRI WILAYAH SELATAN</h1>
+    <div class="title-line"></div>
+
+    <h2>Tentang Kami</h2>
+    <p>Puskesmas Kota Kediri Wilayah Selatan merupakan pusat pelayanan kesehatan tingkat pertama yang siap memberikan layanan kesehatan promotif, preventif, kuratif, dan rehabilitatif kepada seluruh lapisan masyarakat secara merata.</p>
+
+    <section id="sejarah">
+      <h3>Sejarah Singkat</h3>
+      <p>Sejarah Singkat Puskesmas Kota Wilayah Selatan Kediri
+UPT Puskesmas Kota Wilayah Selatan didirikan pada tahun 1974 dan awalnya berlokasi di Jalan Super Semar dengan hanya tiga pegawai yang bertugas melayani masyarakat. Pada tahun 1975, puskesmas ini mengalami relokasi pertama ke sudut perempatan Bence untuk menyesuaikan dengan kebutuhan pelayanan yang semakin berkembang. Namun, pada tahun 1976, UPT Puskesmas Kota Wilayah Selatan pindah kembali ke lokasi yang lebih permanen di Jalan Kapten Tendean No. 156, Kelurahan Ngronggo, Kecamatan Kota Kediri, tempat yang hingga saat ini masih digunakan sebagai kantor utama.
+Pada masa awal berdirinya, wilayah kerja UPT Puskesmas ini mencakup beberapa kelurahan, yaitu Kelurahan Setono Gedong, Kelurahan Manisrenggo, Kelurahan Pocanan, Kelurahan Kampung Dalem, dan Kelurahan Ringin Anom. Namun, seiring dengan perkembangan administratif dan pembentukan UPT Puskesmas Balowerti, wilayah kerja UPT Puskesmas Kota Wilayah Selatan mengalami perubahan menjadi empat wilayah kerja, yaitu Kelurahan Ngronggo, Kelurahan Rejomulyo, Kelurahan Manisrenggo, dan Kelurahan Kaliombo. Perubahan ini bertujuan untuk meningkatkan efektivitas pelayanan kesehatan sesuai dengan kebutuhan masyarakat di masing-masing wilayah.
+Selama perjalanan sejarahnya, UPT Puskesmas Kota Wilayah Selatan telah mengalami beberapa pergantian pimpinan yang membawa dinamika dan inovasi dalam pelayanan kesehatan. Pimpinan terbaru adalah drg. Triagustin, yang mulai menjabat sejak Desember 2023 hingga saat ini. Di bawah kepemimpinannya, puskesmas terus berupaya meningkatkan kualitas layanan dan menjawab tantangan kesehatan masyarakat di wilayah Kota Wilayah Selatan.
+</p>
+
+      <div id="visi-misi">
+        <h3>Visi</h3>
+        <p><em>“Terwujudnya masyarakat yang sehat, mandiri, dan berkeadilan di wilayah kerja Puskesmas Kota Kediri Wilayah Selatan.”</em></p>
+
+        <h3>Misi</h3>
+        <ul>
+          <li>Meningkatkan Derajat Kesehatan Masyarakat Melalui Pemberdayaan Masyarakat.</li>
+          <li>Kesehatan Masyarakat Yang Paripurna, Merata, Bermutu dan Berkeadilan.</li>
+        </ul>
+
+        <h3>Motto</h3>
+        <p><strong><em>“Tanggap, Tersenyum, Menyapa.”</em></strong></p>
+      </div>
+    </section>
+
+    <section id="sambutan">
+      <h3>Pimpinan</h3>
+      <div class="sambutan-container">
+        <div class="pimpinan-foto">
+          <img src="Pimpinan .jpg" alt="drg. Tri Agustin Retnoningtiyas">
+          <div class="nama-pimpinan">
+            <strong>drg. Tri Agustin Retnoningtiyas</strong><br>
+            <span>Kepala Puskesmas Kota Kediri Wilayah Selatan</span>
+          </div>
+        </div>
+        <div class="sambutan-teks">
+          <p>Assalamu’alaikum warahmatullahi wabarakatuh.<br><br>
+          Selamat datang di Puskesmas Kota Kediri Wilayah Selatan. Kami berkomitmen untuk memberikan pelayanan kesehatan terbaik bagi masyarakat dengan prinsip Tanggap, Tersenyum, dan Menyapa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hubungi">
+      <h3>Hubungi Kami</h3>
+      <div class="hubungi-container">
+        <form id="contact-form">
+          <input type="text" name="from_name" placeholder="Nama Lengkap" required>
+          <input type="email" name="from_email" placeholder="Email" required>
+          <textarea name="message" rows="4" placeholder="Pesan atau Saran Anda..." required></textarea>
+          <button type="submit">Kirim</button>
+        </form>
+        <div class="animasi">
+          <img src="https://st2.depositphotos.com/6723736/11259/v/450/depositphotos_112592806-stock-illustration-female-call-centre-operator-with.jpg" alt="Animasi Petugas Kesehatan">
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="info-left">
+        <h2>PUSKESMAS KOTA KEDIRI WILAYAH SELATAN</h2>
+        <a href="https://maps.app.goo.gl/JAu4WP8VGhGdjJAf6" target="_blank">Klik Untuk Lihat Lokasi di Google Maps</a>
+        <p>Email: tingarapa@gmail.com</p>
+        <p>Alamat: Jl. Kapten Tendean No.156, Ngronggo, Kec.Kota, Kota Kediri, Jawa Timur 64173</p>
+        <p>Kontak Person: (0811) 3045-540</p>
+      </div>
+      <div class="info-right">
+        <div class="info-box">
+          <h4>Statistik Pengunjung</h4>
+          <p>Hari Ini: 35</p>
+          <p>Bulan Ini: 2.457</p>
+          <p>Total: 45.321</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Puskesmas Kota Kediri Wilayah Selatan. Semua hak dilindungi.
+  </footer>
+
+  <!-- Logo watermark -->
+  <img src="logokowilsel.png" alt="Logo Watermark" class="logo-watermark">
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init({ publicKey: "xDrXT_NPOQ8lkl5Di" });
+    })();
+
+    const form = document.getElementById("contact-form");
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      emailjs.sendForm("tingarapa@gmail.com", "template_ubp8fqi", this)
+        .then(() => {
+          alert("✅ Pesan berhasil dikirim ke email Anda!");
+          form.reset();
+        }, (error) => {
+          console.error("Error:", error);
+          alert("❌ Gagal mengirim pesan. Coba lagi nanti.");
+        });
+    });
+
+    // Gerakan logo agar berhenti di footer
+    window.addEventListener('scroll', function() {
+      const watermark = document.querySelector('.logo-watermark');
+      const footer = document.querySelector('footer');
+      const footerRect = footer.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      if (footerRect.top < windowHeight) {
+        const overlap = windowHeight - footerRect.top + 20;
+        watermark.style.bottom = `${overlap}px`;
+      } else {
+        watermark.style.bottom = '20px';
+      }
+    });
+  </script>
+</body>
+</html>
